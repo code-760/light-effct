@@ -1,0 +1,36 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    background-color: black;
+}
+:root{
+    --x:400px;
+    --y:400px
+}
+body{
+    background-image: url(https://static.toiimg.com/thumb/width-800,height-450,imgsize-187106,msid-121849555/121849555.jpg);
+    background-size: cover;
+}
+main {
+    width: 100%;
+    height: 100%;
+    
+    /* 
+       1. 'transparent' se image dikhegi.
+       2. 'black' se baaki area chhup jayega.
+       3. Dono ke beech 20-30% ka gap rakhne se border blur ho jayegi.
+    */
+    background: radial-gradient(
+        150px circle at var(--x) var(--y), 
+        transparent 0%,           /* Center: Bilkul saaf image dikhegi */
+        rgba(0, 0, 0, 0.4) 34%,   /* Beech mein: Dhere-dhere andhera shuru hoga */
+        rgba(0, 0, 0, 0.98) 89%,  /* Kinaro par: Border ko blur karne ke liye gap */
+        black 100%                /* End: Pura black andhera */
+    );
+}
